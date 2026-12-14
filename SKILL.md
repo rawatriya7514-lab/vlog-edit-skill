@@ -1,35 +1,82 @@
 ---
 name: vlog-edit
-description: Complete vlog, short-form reel, and YouTube video editing skill with permanent FFmpeg technical standards, audio ducking, meme SFX placement rules, Hindi Devanagari captioning, standalone reel constraints, continuous learnings log, creator voice profile, and pre-publish SEO gate.
+description: Universal vlog, short-form reel, and YouTube video editing skill with permanent FFmpeg technical standards, smart audio ducking, silent-gap-only meme SFX rules, Hindi Devanagari captioning, standalone 20-22s reel constraints, continuous learnings log, creator voice profile, and mandatory pre-publish SEO gate. Compatible with Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
+license: MIT
+compatibility: Universal Agent Skill (Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, Gemini CLI, Cursor, Windsurf). Requires ffmpeg/ffprobe for video rendering.
+metadata:
+  author: rawatriya7514-lab
+  version: "1.1.0"
+  category: video-editing
 ---
 
 # Vlog & Video Editing Skill (`vlog-edit`)
 
-This skill encodes the permanent video editing rules, production standards, continuous learnings, creator voice profile, and custom editing styles for vlogs, YouTube Shorts, Instagram Reels, and long-form YouTube videos.
+Universal editing skill for **vlogs, YouTube Shorts, Instagram Reels, and long-form YouTube videos**. Designed to work identically across **Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI**.
 
-## Mandatory Pre-Edit Check (Read Before Any Edit)
+---
 
-Before generating scripts, slicing clips, placing meme SFX, adding subtitles, or rendering any video, **always read**:
+## 1. Mandatory Pre-Edit Check (Read First)
 
-1. **[references/video-rules.md](references/video-rules.md)** — Complete permanent technical and creative rules:
-   - Resolution & aspect ratio (`1080x1920` 9:16 CFR `30fps`, `libx264`, `yuv420p`, timestamp hygiene)
-   - Cuts, silence trimming, and creator face-hook framing (no chin/face scratching)
-   - Hindi Devanagari (`NotoSansDevanagari`) & English captioning with safe-zone placement
-   - Audio mixing & dynamic ducking (Vlog/Long-form: Raw `145%`, Voiceover `140%`, BGM `4-6%`, smart ducking to `20-25%` during VO)
-   - Strict Meme SFX placement rules (ONLY in silent gaps / `khali jagah`, NEVER over speech or voiceover)
-   - Standalone Reels Permanent Rule (`20-22s` total, `15-16s` active Voiceover + zero-overlap captions, visuals continuing to `20-22s`, ONLY Voiceover + Captions — ZERO BGM, ZERO SFX)
-   - Visual scene context inspection before narration
-   - Gemini TTS (`gemini-2.5-flash-preview-tts`, voice `Puck`) with multi-key rotation
-   - Automatic Pre-Publish SEO Gate (`yt-seo`, `yt-package`, `yt-chapters`, `money-seo`, live YouTube Auto-Suggest, `title.py` linter, live public-link check)
-2. **[references/LEARNINGS.md](references/LEARNINGS.md)** — Continuous learning log of past corrections, root-cause analyses, and permanent fixes.
-3. **[references/voice.md](references/voice.md)** — Creator voice, tone, and storytelling persona.
-4. **[references/AGENTS.md](references/AGENTS.md)** & **[references/GEMINI.md](references/GEMINI.md)** — Workspace operating rules and persistence guarantees.
+Before writing a script, slicing clips, placing meme SFX, generating TTS, adding subtitles, or rendering any video, **read and enforce**:
 
-## Custom Styles
+1. **[references/video-rules.md](references/video-rules.md)** — Permanent FFmpeg, framing, audio, caption, reel, and SEO gate specifications.
+2. **[references/LEARNINGS.md](references/LEARNINGS.md)** — Continuous learning log of real user corrections, root-cause analyses, and permanent fixes.
+3. **[references/voice.md](references/voice.md)** — Creator voice persona, Hinglish/Hindi tone, and storytelling style.
+4. **[references/AGENTS.md](references/AGENTS.md)** & **[references/GEMINI.md](references/GEMINI.md)** — Rule-persistence guarantees (never silently override or regress on saved rules).
 
-- **[styles/viral-village-25s/STYLE.md](styles/viral-village-25s/STYLE.md)** & **[styles/viral-village-25s/style.json](styles/viral-village-25s/style.json)** — Custom measured editing style for fast-paced 25s village vlogs/shorts.
+---
 
-## Rule Persistence & Continuous Learning
+## 2. How the Pipeline Works
 
-- Never ignore or silently override saved rules in `references/video-rules.md` or `references/LEARNINGS.md`.
-- Whenever the user gives new editing feedback or corrects an output, immediately update `video-rules.md` with exact technical parameters and append an incident record to `LEARNINGS.md`.
+```mermaid
+flowchart TD
+    A["User Request (Vlog / Reel / Short)"] --> B["1. Pre-Edit Rule Gate\nRead video-rules.md + LEARNINGS.md + voice.md"]
+    B --> C["2. Visual Scene Analysis\nExtract frames via ffmpeg & inspect actual objects/setting"]
+    C --> D{"Format?"}
+
+    D -- "Vlog / Long-Form" --> E1["3A. Script & Gemini TTS\n(Puck voice, multi-key rotation)"]
+    E1 --> F1["4A. Audio Mix & Smart Ducking\nRaw 145% | VO 140% | BGM 4-6%\nDuck raw to 20-25% during VO"]
+    F1 --> G1["5A. Meme SFX Placement\nSTRICTLY in silent gaps (khali jagah)\nNEVER over speech or VO"]
+
+    D -- "Standalone Reel (20-22s)" --> E2["3B. Tight 15-16s VO Script\nVisuals continue cleanly to 20-22s"]
+    E2 --> F2["4B. Clean Audio Track\nONLY Voiceover + Captions\nZERO BGM | ZERO SFX"]
+
+    G1 --> H["6. Render & Typography\n1080x1920 9:16 | 30fps CFR | libx264 yuv420p\nNotoSansDevanagari captions in safe zone"]
+    F2 --> H
+
+    H --> I["7. Pre-Publish SEO Gate\nyt-seo + yt-package + yt-chapters + money-seo\nYouTube Auto-Suggest + title.py + link check"]
+    I --> J{"User Feedback?"}
+    J -- "Correction" --> K["8. Continuous Learning Loop\nUpdate video-rules.md + append LEARNINGS.md"]
+    K --> B
+    J -- "Approved" --> L["Ready to Publish"]
+```
+
+---
+
+## 3. Core Non-Negotiable Rules Summary
+
+| Area | Permanent Rule |
+|---|---|
+| **Video Spec** | `1080x1920` (9:16), `30fps` CFR, `libx264`, `yuv420p`, `setsar=1`, `setpts=PTS-STARTPTS` |
+| **Face Hook** | Show creator face cleanly for `2.5s - 3.5s` at start; cut **before** any face/chin scratching |
+| **Scene Context** | Always extract & inspect frames before narrating (never guess props/setting) |
+| **Captions** | `NotoSansDevanagari` (zero tofu `□`), safe zone above bottom `400px` & below top `300px` |
+| **Vlog Audio** | Raw `145%`, Voiceover `140%`, BGM `4-6%`, duck raw to `20-25%` only during VO |
+| **Meme SFX** | **ONLY** in silent gaps (`khali jagah`). **NEVER** over speech or voiceover |
+| **Standalone Reel** | `20-22s` total, `15-16s` VO + zero-overlap captions, visuals to `20-22s`, **ZERO BGM / ZERO SFX** |
+| **Pre-Publish Gate** | Auto-run `yt-seo`, `yt-package`, `yt-chapters` (long-form), `money-seo`, Auto-Suggest, `title.py` |
+
+---
+
+## 4. Custom Styles
+
+- **[styles/viral-village-25s/STYLE.md](styles/viral-village-25s/STYLE.md)** & **[styles/viral-village-25s/style.json](styles/viral-village-25s/style.json)** — Measured fast-paced 25s village vlog/short style.
+
+---
+
+## 5. Continuous Learning Rule
+
+Whenever the user corrects an edit or introduces a new constraint:
+1. Never silently override an older rule if there is a conflict — confirm with the user first.
+2. Immediately record technical parameters in `references/video-rules.md`.
+3. Append the incident, root cause, and permanent fix to `references/LEARNINGS.md`.
