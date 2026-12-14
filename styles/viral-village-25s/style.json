@@ -1,0 +1,54 @@
+{
+  "name": "viral-village-25s",
+  "measuredDate": "2026-12-03",
+  "benchmarks": [
+    {"id": "UL4cyuczhe0", "subs": 952, "views": 946793, "duration": 20.79, "cuts": 26, "lufs": -3.9},
+    {"id": "q51q4LTKgYs", "subs": 8580, "views": 3017297, "duration": 27.41, "cuts": 19, "lufs": -5.9},
+    {"id": "moVfCL8vUiE", "subs": 18600, "views": 4287743, "duration": 19.97, "cuts": 27, "lufs": -6.3},
+    {"id": "WptrSzxloJA", "subs": 209, "views": 63860, "duration": 28.05, "cuts": 11},
+    {"id": "XsnHft4IFJA", "subs": 13600, "views": 11266288, "duration": 52.83, "cuts": 17}
+  ],
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "targetDurationSec": [20.0, 28.0],
+  "hardMaxDurationSec": 32.0,
+  "recipeMaxDurationSec": 53.0,
+  "cutIntervalSec": [0.7, 1.3],
+  "maxSingleShotSec": 2.0,
+  "firstCutMaxSec": 1.3,
+  "structure": "climax_first_loop",
+  "midLikePopup": false,
+  "outroCtaCard": false,
+  "endLikePunchline": {
+    "enabled": true,
+    "maxDurationSec": 2.2,
+    "badgeMode": "like_only",
+    "line": "वीडियो पसंद आई हो तो एक लाइक तो बनता है!"
+  },
+  "hookBanner": {
+    "durationSec": 2.2,
+    "y": 85,
+    "fontSize": 92,
+    "maxWords": 4
+  },
+  "captions": {
+    "font": "Noto Sans Devanagari",
+    "fontSize": 106,
+    "spacing": 0,
+    "outline": 4.8,
+    "shadow": 2.0,
+    "marginV": 380,
+    "maxWordsPerChunk": 3,
+    "maxCharsPerChunk": 16,
+    "activeHex": "#FFD700",
+    "baseHex": "#FFFFFF"
+  },
+  "audio": {
+    "targetLUFS": -7.5,
+    "truePeakMax": -1.0,
+    "maxSilenceGapSec": 0.20,
+    "bgmVolumeUnderVoice": 0.055,
+    "preferCreatorRealVoice": true
+  },
+  "grade": "eq=contrast=1.10:brightness=0.02:saturation=1.22:gamma=1.02,colorbalance=rs=0.02:gs=0.01:bs=-0.02"
+}
