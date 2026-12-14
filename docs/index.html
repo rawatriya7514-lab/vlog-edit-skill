@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vlog-edit-skill — Universal AI Vlog &amp; Reels Editing Skill</title>
+  <meta name="description" content="Universal AI video &amp; vlog editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI. Includes permanent FFmpeg rules, smart audio ducking, silent-gap meme SFX, Hindi Devanagari captions, and pre-publish SEO gate." />
+  <meta name="keywords" content="vlog-edit-skill, AI video editing skill, Antigravity skill, Claude Code skill, OpenCode skill, Codex skill, Gemini CLI skill, FFmpeg reels automation, YouTube SEO gate, Hindi captions" />
+  <meta name="author" content="rawatriya7514-lab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rawatriya7514-lab.github.io/vlog-edit-skill/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/" />
+  <meta property="og:title" content="vlog-edit-skill — Universal AI Vlog &amp; Reels Editing Skill" />
+  <meta property="og:description" content="One portable skill for Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI: FFmpeg 9:16 standards, smart audio ducking, silent-gap meme SFX, Hindi captions, and automatic YouTube SEO gate." />
+  <meta property="og:image" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/assets/banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="vlog-edit-skill — Universal AI Vlog &amp; Reels Editing Skill" />
+  <meta name="twitter:description" content="Portable AI video editing ruleset, continuous learnings log, and FFmpeg pipeline for Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI." />
+  <meta name="twitter:image" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/assets/banner.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "vlog-edit-skill",
+    "description": "Universal vlog, short-form reel, and YouTube video editing skill with permanent FFmpeg standards, smart audio ducking, silent-gap meme SFX, Hindi Devanagari captions, and pre-publish SEO gate.",
+    "url": "https://rawatriya7514-lab.github.io/vlog-edit-skill/",
+    "codeRepository": "https://github.com/rawatriya7514-lab/vlog-edit-skill",
+    "programmingLanguage": ["Shell", "Markdown", "JSON"],
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "rawatriya7514-lab"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0e1525;
+      --card: rgba(17, 25, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient animated glow */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 15% 15%, rgba(245, 158, 11, 0.12), transparent 55%),
+        radial-gradient(650px circle at 85% 25%, rgba(6, 182, 212, 0.12), transparent 55%),
+        radial-gradient(500px circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 60%);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: scale(1) translateY(0px); }
+      100% { transform: scale(1.06) translateY(-18px); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      box-shadow: 0 0 12px var(--amber);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--amber), #f97316);
+      color: #070b14 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, var(--amber) 45%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), #f97316);
+      color: #070b14;
+      box-shadow: 0 10px 28px -8px rgba(245, 158, 11, 0.5);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+
+    /* Banner Frame + Animated Timeline Canvas */
+    .banner-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+    }
+    .banner-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .waveform-bar {
+      width: 100%;
+      height: 56px;
+      display: block;
+      background: rgba(7, 11, 20, 0.9);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Agent Tabs */
+    .agent-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: var(--cyan);
+      color: #67e8f9;
+    }
+    .code-panel {
+      position: relative;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .agent-path {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .agent-path code { color: var(--amber); font-family: 'JetBrains Mono', monospace; }
+
+    /* Pipeline Interactive Graph */
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .step-num {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .rule-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .rule-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .rule-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn-sm) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>vlog-edit-skill</span>
+      </a>
+      <div class="nav-links">
+        <a href="#agents">Agents</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#rules">Core Rules</a>
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn-sm">GitHub Repo</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero reveal">
+      <div class="pill">⚡ Universal Agent Skill • FFmpeg + Hindi Captions + SEO Gate</div>
+      <h1>Edit Vlogs &amp; Reels Like a Pro<br /><span class="gradient-text">Across Every AI Agent</span></h1>
+      <p>
+        One portable skill for <strong>Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI</strong>.
+        Enforces 9:16 30fps CFR specs, smart audio ducking, silent-gap-only meme SFX, zero-tofu Devanagari captions, and automatic YouTube SEO checks.
+      </p>
+      <div class="hero-actions">
+        <a href="#agents" class="btn btn-primary">Install in 10 Seconds</a>
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub ↗</a>
+      </div>
+
+      <div class="banner-wrap">
+        <img src="assets/banner.png" alt="vlog-edit-skill banner showing AI video editing timeline, 9:16 reel preview, and audio waveforms" loading="eager" />
+        <canvas id="waveCanvas" class="waveform-bar" aria-label="Animated audio waveform timeline"></canvas>
+      </div>
+    </header>
+
+    <section id="agents" class="reveal">
+      <div class="sec-head">
+        <h2>Works in Any Coding or Video Agent</h2>
+        <p>Select your agent below to view its install command and discovery path.</p>
+      </div>
+
+      <div class="agent-box">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-agent="all">All Agents (Recommended)</button>
+          <button class="tab-btn" data-agent="antigravity">Antigravity</button>
+          <button class="tab-btn" data-agent="claudecode">Claude Code</button>
+          <button class="tab-btn" data-agent="opencode">OpenCode</button>
+          <button class="tab-btn" data-agent="codex">Codex CLI</button>
+          <button class="tab-btn" data-agent="gemini">Gemini CLI</button>
+        </div>
+        <div class="code-panel">
+          <button class="copy-btn" id="copyBtn">Copy</button>
+          <pre id="installCode">git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git
+cd vlog-edit-skill &amp;&amp; chmod +x install.sh &amp;&amp; ./install.sh</pre>
+        </div>
+        <div class="agent-path" id="agentPath">
+          Links simultaneously to <code>~/.agents/skills/vlog-edit</code>, <code>~/.claude/skills/vlog-edit</code>, <code>~/.config/opencode/skills/vlog-edit</code>, <code>~/.codex/skills/vlog-edit</code> &amp; <code>~/.gemini/skills/vlog-edit</code>.
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="reveal">
+      <div class="sec-head">
+        <h2>Interactive Editing Pipeline</h2>
+        <p>Switch between Long-Form Vlog and Standalone Reel (20–22s) workflows.</p>
+      </div>
+
+      <div class="mode-switch">
+        <button class="tab-btn active" id="modeVlog">🎥 Vlog / Long-Form</button>
+        <button class="tab-btn" id="modeReel">📱 Standalone Reel (20–22s)</button>
+      </div>
+
+      <div class="pipeline-grid" id="pipelineGrid"></div>
+    </section>
+
+    <section id="rules" class="reveal">
+      <div class="sec-head">
+        <h2>Permanent Non-Negotiable Rules</h2>
+        <p>Backed by <code>video-rules.md</code> and <code>LEARNINGS.md</code> so agents never repeat past mistakes.</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <div class="rule-icon">📐</div>
+          <h3>9:16 30fps CFR Standard</h3>
+          <p><code>1080x1920</code> vertical Full HD, <code>libx264</code>, <code>yuv420p</code>, <code>setsar=1</code>, and clean <code>PTS-STARTPTS</code> timestamp hygiene.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-icon">🔇</div>
+          <h3>Silent-Gap-Only Meme SFX</h3>
+          <p>Meme sound effects are placed strictly in silent gaps (<em>khali jagah</em>) — never overlapping live dialogue or AI voiceover.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-icon">🎙️</div>
+          <h3>Smart Audio Ducking</h3>
+          <p>Vlog raw audio at 145%, Voiceover at 140%, BGM at 4–6%, ducking raw audio to 20–25% only while VO speaks.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-icon">🔤</div>
+          <h3>Zero-Tofu Hindi Captions</h3>
+          <p>Rendered with <code>NotoSansDevanagari</code> inside the platform UI safe zone (above bottom 400px, below top 300px).</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-icon">✂️</div>
+          <h3>Clean Face Hook Framing</h3>
+          <p>Keep 2.5–3.5s of clean eye-contact intro; trim precisely before any face/chin scratching occurs.</p>
+        </article>
+        <article class="rule-card">
+          <div class="rule-icon">🚀</div>
+          <h3>Automatic Pre-Publish SEO Gate</h3>
+          <p>Runs <code>yt-seo</code>, <code>yt-package</code>, <code>yt-chapters</code>, <code>money-seo</code>, live YouTube Auto-Suggest &amp; <code>title.py</code> before publishing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Built by <a href="https://github.com/rawatriya7514-lab" target="_blank" rel="noopener">rawatriya7514-lab</a> •
+        Licensed under MIT •
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener">GitHub Repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Animated audio waveform timeline
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawWave() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const bars = 90;
+      const gap = w / bars;
+      for (let i = 0; i < bars; i++) {
+        const amp = (Math.sin(i * 0.25 + t) * 0.5 + 0.5) * (Math.cos(i * 0.11 - t * 0.7) * 0.4 + 0.6);
+        const bh = Math.max(6, amp * (h * 0.68));
+        const x = i * gap + gap * 0.2;
+        const y = (h - bh) / 2;
+        const grad = ctx.createLinearGradient(0, y, 0, y + bh);
+        grad.addColorStop(0, '#06b6d4');
+        grad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, Math.max(2, gap * 0.55), bh);
+      }
+      t += 0.045;
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    // Agent tabs
+    const agentInfo = {
+      all: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git\ncd vlog-edit-skill && chmod +x install.sh && ./install.sh",
+        path: "Links simultaneously to <code>~/.agents/skills/vlog-edit</code>, <code>~/.claude/skills/vlog-edit</code>, <code>~/.config/opencode/skills/vlog-edit</code>, <code>~/.codex/skills/vlog-edit</code> &amp; <code>~/.gemini/skills/vlog-edit</code>."
+      },
+      antigravity: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.agents/skills/vlog-edit",
+        path: "Antigravity discovers skills from <code>~/.agents/skills/vlog-edit/SKILL.md</code> (or project <code>.agents/skills/</code>)."
+      },
+      claudecode: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.claude/skills/vlog-edit",
+        path: "Claude Code discovers skills from <code>~/.claude/skills/vlog-edit/SKILL.md</code>."
+      },
+      opencode: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.config/opencode/skills/vlog-edit",
+        path: "OpenCode discovers skills from <code>~/.config/opencode/skills/vlog-edit/SKILL.md</code> and <code>~/.opencode/skills/</code>."
+      },
+      codex: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.codex/skills/vlog-edit",
+        path: "OpenAI Codex CLI discovers skills from <code>~/.codex/skills/vlog-edit/SKILL.md</code>."
+      },
+      gemini: {
+        cmd: "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.gemini/skills/vlog-edit",
+        path: "Gemini CLI discovers skills from <code>~/.gemini/skills/vlog-edit/SKILL.md</code>."
+      }
+    };
+
+    document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const info = agentInfo[btn.dataset.agent];
+        document.getElementById('installCode').textContent = info.cmd;
+        document.getElementById('agentPath').innerHTML = info.path;
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const txt = document.getElementById('installCode').textContent;
+      await navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+
+    // Pipeline toggle
+    const pipelines = {
+      vlog: [
+        { n: 'STEP 01', t: 'Pre-Edit Rule Gate', d: 'Read video-rules.md, LEARNINGS.md & voice.md before touching any clip.' },
+        { n: 'STEP 02', t: 'Visual Frame Inspection', d: 'Extract frames with ffmpeg to verify real props/setting (never guess).' },
+        { n: 'STEP 03', t: 'Script & Gemini TTS', d: 'Generate Hinglish narration with Puck voice & automatic multi-key rotation.' },
+        { n: 'STEP 04', t: 'Audio Ducking + Meme SFX', d: 'Raw 145%, VO 140%, BGM 4-6%. Meme SFX strictly in silent gaps only.' },
+        { n: 'STEP 05', t: 'Render + Devanagari Captions', d: '1080x1920 30fps CFR, NotoSansDevanagari in UI safe zone, zero tofu.' },
+        { n: 'STEP 06', t: 'Pre-Publish SEO Gate', d: 'Run yt-seo, yt-package, yt-chapters, money-seo & title.py check.' }
+      ],
+      reel: [
+        { n: 'STEP 01', t: 'Pre-Edit Rule Gate', d: 'Read standalone reel constraints in video-rules.md & LEARNINGS.md.' },
+        { n: 'STEP 02', t: 'Clean 2.5-3.5s Face Hook', d: 'Trim before any face/chin scratching; keep natural camera eye contact.' },
+        { n: 'STEP 03', t: '15-16s Active Voiceover', d: 'Tight voiceover + zero-overlap captions while visuals run cleanly to 20-22s.' },
+        { n: 'STEP 04', t: 'Pure Audio (Zero BGM/SFX)', d: 'Strictly ONLY Voiceover + Captions — zero background music, zero SFX.' },
+        { n: 'STEP 05', t: '9:16 30fps CFR Export', d: 'libx264 yuv420p, setsar=1, crisp NotoSansDevanagari captions.' },
+        { n: 'STEP 06', t: 'SEO & Packaging Gate', d: 'Run yt-seo, yt-package & live YouTube Auto-Suggest before upload.' }
+      ]
+    };
+
+    function renderPipeline(mode) {
+      const grid = document.getElementById('pipelineGrid');
+      grid.innerHTML = pipelines[mode].map(s => `
+        <div class="step-card">
+          <span class="step-num">${s.n}</span>
+          <h3>${s.t}</h3>
+          <p>${s.d}</p>
+        </div>
+      `).join('');
+    }
+    renderPipeline('vlog');
+
+    document.getElementById('modeVlog').addEventListener('click', (e) => {
+      e.target.classList.add('active');
+      document.getElementById('modeReel').classList.remove('active');
+      renderPipeline('vlog');
+    });
+    document.getElementById('modeReel').addEventListener('click', (e) => {
+      e.target.classList.add('active');
+      document.getElementById('modeVlog').classList.remove('active');
+      renderPipeline('reel');
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

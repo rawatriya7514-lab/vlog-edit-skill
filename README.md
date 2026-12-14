@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="assets/banner.png" alt="vlog-edit-skill — Universal AI Vlog &amp; Reels Editing Skill" width="100%" />
+</p>
+
 # 🎬 vlog-edit-skill
+
+> **Live Website:** https://rawatriya7514-lab.github.io/vlog-edit-skill/
 
 Universal **Vlog, Reels & YouTube Video Editing Agent Skill** — built to work seamlessly across **Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, Gemini CLI**, and any Agent-Skills-compatible coding/video assistant.
 
