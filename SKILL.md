@@ -1,15 +1,17 @@
 ---
-name: vlog-edit
-description: Universal vlog, short-form reel, and YouTube video editing skill with permanent FFmpeg technical standards, smart audio ducking, silent-gap-only meme SFX rules, Hindi Devanagari captioning, standalone 20-22s reel constraints, continuous learnings log, creator voice profile, and mandatory pre-publish SEO gate. Compatible with Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
+name: ves-master
+description: VES Master — Viral Vlog Editor & YouTube SEO Expert. Universal AI video editing skill with permanent FFmpeg technical standards, smart audio ducking, silent-gap-only meme SFX rules, Hindi Devanagari captioning, standalone 20-22s reel constraints, continuous learnings log, creator voice profile, and mandatory pre-publish SEO gate. Compatible with Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
 license: MIT
 compatibility: Universal Agent Skill (Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, Gemini CLI, Cursor, Windsurf). Requires ffmpeg/ffprobe for video rendering.
 metadata:
   author: rawatriya7514-lab
-  version: "1.1.0"
+  version: "1.2.0"
+  tag: "Viral Vlog Editor & YouTube SEO Expert"
   category: video-editing
 ---
 
-# Vlog & Video Editing Skill (`vlog-edit`)
+# VES Master (`ves-master`)
+> **Viral Vlog Editor & YouTube SEO Expert**
 
 Universal editing skill for **vlogs, YouTube Shorts, Instagram Reels, and long-form YouTube videos**. Designed to work identically across **Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI**.
 

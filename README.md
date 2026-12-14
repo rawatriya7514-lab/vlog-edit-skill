@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="assets/banner.png" alt="vlog-edit-skill — Universal AI Vlog &amp; Reels Editing Skill" width="100%" />
+  <img src="assets/banner.png" alt="VES Master — Viral Vlog Editor &amp; YouTube SEO Expert" width="100%" />
 </p>
 
-# 🎬 vlog-edit-skill
+# 🎬 VES Master (`ves-master`)
+**Viral Vlog Editor & YouTube SEO Expert**
 
 > **Live Website:** https://rawatriya7514-lab.github.io/vlog-edit-skill/
 
-Universal **Vlog, Reels & YouTube Video Editing Agent Skill** — built to work seamlessly across **Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, Gemini CLI**, and any Agent-Skills-compatible coding/video assistant.
+Universal **Vlog, Reels & YouTube Video Editing Agent Skill** — built to work seamlessly across **Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, Gemini CLI**, and any Agent-Skills-compatible assistant.
 
 It packages all permanent FFmpeg technical standards, audio ducking rules, silent-gap-only meme SFX placement, Hindi Devanagari captioning, standalone 20–22s reel rules, continuous learnings, creator voice profile, and custom editing styles into a single portable skill repository.
 

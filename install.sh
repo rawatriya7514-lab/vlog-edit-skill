@@ -2,7 +2,7 @@
 set -eu
 
 SKILL_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-SKILL_NAME="vlog-edit"
+SKILL_NAME="ves-master"
 MODE="${1:-global}"
 
 link_skill() {
@@ -13,7 +13,7 @@ link_skill() {
 }
 
 if [ "$MODE" = "--local" ] || [ "$MODE" = "-l" ]; then
-  echo "Installing $SKILL_NAME skill into current project ($(pwd))..."
+  echo "Installing $SKILL_NAME (Viral Vlog Editor & YouTube SEO Expert) into current project ($(pwd))..."
   link_skill "$(pwd)/.agents/skills"
   link_skill "$(pwd)/.claude/skills"
   link_skill "$(pwd)/.opencode/skills"
@@ -23,17 +23,12 @@ if [ "$MODE" = "--local" ] || [ "$MODE" = "-l" ]; then
   exit 0
 fi
 
-echo "Installing $SKILL_NAME skill globally for all supported AI agents..."
-# Antigravity & Universal Agent Skills
+echo "Installing $SKILL_NAME (Viral Vlog Editor & YouTube SEO Expert) globally for all supported AI agents..."
 link_skill "$HOME/.agents/skills"
-# Claude Code
 link_skill "$HOME/.claude/skills"
-# OpenCode (both XDG config and legacy dotdir)
 link_skill "$HOME/.config/opencode/skills"
 link_skill "$HOME/.opencode/skills"
-# OpenAI Codex CLI
 link_skill "$HOME/.codex/skills"
-# Gemini CLI
 link_skill "$HOME/.gemini/skills"
 
 echo ""
