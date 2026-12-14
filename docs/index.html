@@ -10,20 +10,17 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rawatriya7514-lab.github.io/vlog-edit-skill/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/" />
   <meta property="og:title" content="VES Master — Viral Vlog Editor &amp; YouTube SEO Expert" />
   <meta property="og:description" content="Universal AI video editing skill for Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI." />
   <meta property="og:image" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/assets/banner.png" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VES Master — Viral Vlog Editor &amp; YouTube SEO Expert" />
-  <meta name="twitter:description" content="Universal AI video editing skill: FFmpeg 9:16, smart ducking, silent-gap meme SFX, Hindi captions &amp; YouTube SEO gate." />
+  <meta name="twitter:description" content="FFmpeg 9:16 30fps CFR, smart audio ducking, silent-gap meme SFX, Hindi captions &amp; YouTube SEO gate." />
   <meta name="twitter:image" content="https://rawatriya7514-lab.github.io/vlog-edit-skill/assets/banner.png" />
 
-  <!-- JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,300 +38,550 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #070b14;
-      --card: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.14);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --amber: #f59e0b;
-      --cyan: #06b6d4;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181b;
+      --border: #27272a;
+      --border-hover: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #f59e0b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
+      line-height: 1.55;
+      font-size: 15px;
     }
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(520px circle at 15% 12%, rgba(245, 158, 11, 0.13), transparent 55%),
-        radial-gradient(560px circle at 85% 22%, rgba(6, 182, 212, 0.13), transparent 55%);
-      animation: drift 14s ease-in-out infinite alternate;
-    }
-    @keyframes drift {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-14px) scale(1.04); }
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-    /* Nav */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
     nav {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.85);
       backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.8);
       border-bottom: 1px solid var(--border);
     }
-    .nav-in {
-      display: flex; align-items: center; justify-content: space-between; height: 56px;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
     }
     .brand {
-      display: flex; align-items: center; gap: 9px;
-      font-weight: 800; font-size: 1rem; color: var(--text); text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
     }
-    .dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--amber), var(--cyan));
-      box-shadow: 0 0 10px var(--amber);
-      animation: pulse 2s infinite;
+    .brand-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
     }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
-    .nav-r { display: flex; align-items: center; gap: 18px; }
-    .nav-r a { color: var(--muted); text-decoration: none; font-size: 0.86rem; font-weight: 500; }
-    .nav-r a:hover { color: var(--text); }
-    .cta-sm {
-      padding: 6px 14px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--amber), #f97316);
-      color: #070b14 !important; font-weight: 700 !important;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      color: var(--text) !important;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+    .nav-cta:hover { border-color: var(--border-hover); }
 
-    /* Compact Hero */
-    header.hero { padding: 40px 0 24px; text-align: center; }
-    .tag-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 13px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fcd34d; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    /* Hero */
+    header.hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(2rem, 4.8vw, 3.1rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 14px;
     }
-    .grad {
-      background: linear-gradient(135deg, #fde68a 0%, var(--amber) 45%, var(--cyan) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin-bottom: 26px;
     }
-    .hero p { max-width: 600px; margin: 0 auto 22px; color: var(--muted); font-size: 0.98rem; }
-
-    .banner-card {
-      border-radius: 16px; overflow: hidden;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+    }
+    .btn-primary:hover { background: #e4e4e7; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      background: #0a101d;
     }
-    .banner-card img { width: 100%; display: block; object-fit: cover; }
-    #wave { width: 100%; height: 40px; display: block; border-top: 1px solid var(--border); background: #060911; }
+    .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-2); }
 
-    /* Compact Sections */
-    section { padding: 34px 0; }
-    .sec-title {
-      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em;
-      margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    .banner-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .banner-frame img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
     }
 
-    /* Installer Box */
-    .box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; backdrop-filter: blur(10px);
+    /* Sections */
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tab {
-      padding: 6px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
-      color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .tab.active { background: rgba(6,182,212,0.16); border-color: var(--cyan); color: #67e8f9; }
-    .code {
-      position: relative; background: #04070f; border: 1px solid var(--border);
-      border-radius: 10px; padding: 13px 16px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #e2e8f0; overflow-x: auto;
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
-    .copy {
-      position: absolute; top: 9px; right: 9px;
-      padding: 4px 10px; border-radius: 6px;
-      background: rgba(255,255,255,0.08); color: var(--text);
-      border: 1px solid var(--border); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    .section-header span {
+      font-size: 0.85rem;
+      color: var(--dim);
     }
-    .copy:hover { background: rgba(255,255,255,0.18); }
-    .hint { margin-top: 9px; font-size: 0.8rem; color: var(--muted); }
-    .hint code { color: var(--amber); font-family: 'JetBrains Mono', monospace; }
 
-    /* Compact Pipeline & Rules Bento */
-    .grid-3 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    /* Segmented Tabs + Terminal */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 14px;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 16px; transition: transform 0.2s, border-color 0.2s;
+    .seg-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
     }
-    .card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.45); }
-    .badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700;
-      color: var(--amber); background: rgba(245,158,11,0.12);
-      padding: 2px 7px; border-radius: 5px; display: inline-block; margin-bottom: 6px;
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-hover);
     }
-    .card h3 { font-size: 0.94rem; margin-bottom: 4px; }
-    .card p { font-size: 0.82rem; color: var(--muted); }
 
-    .reveal { opacity: 0; transform: translateY(14px); transition: 0.5s ease; }
-    .reveal.show { opacity: 1; transform: translateY(0); }
+    .terminal {
+      position: relative;
+      background: #0c0c0e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 72px 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #e4e4e7;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .path-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--dim);
+    }
+    .path-note code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+
+    /* Pipeline List (clean table-like rows) */
+    .pipeline-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .pipe-row {
+      display: grid;
+      grid-template-columns: 76px 200px 1fr;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+      transition: background 0.15s ease;
+    }
+    .pipe-row:last-child { border-bottom: none; }
+    .pipe-row:hover { background: var(--surface-2); }
+    .pipe-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    .pipe-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .pipe-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+    .spec-cell {
+      background: var(--surface);
+      padding: 18px 20px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .spec-cell h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .spec-cell p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Subtle entrance animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     footer {
-      border-top: 1px solid var(--border); padding: 24px 0; text-align: center;
-      color: var(--muted); font-size: 0.82rem; margin-top: 16px;
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--dim);
+      font-size: 0.82rem;
     }
-    footer a { color: var(--cyan); text-decoration: none; }
-    @media (max-width: 600px) { .nav-r a:not(.cta-sm) { display: none; } }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 700px) {
+      .pipe-row { grid-template-columns: 1fr; gap: 4px; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-
   <nav>
-    <div class="wrap nav-in">
-      <a href="#" class="brand"><span class="dot"></span><span>VES Master</span></a>
-      <div class="nav-r">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span>VES Master</span>
+        <span class="brand-mark">ves-master</span>
+      </a>
+      <div class="nav-links">
         <a href="#install">Install</a>
         <a href="#pipeline">Pipeline</a>
-        <a href="#rules">Rules</a>
-        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="cta-sm">GitHub ↗</a>
+        <a href="#specs">Rules</a>
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
       </div>
     </div>
   </nav>
 
-  <main class="wrap">
-    <header class="hero reveal">
-      <div class="tag-pill">🎬 Viral Vlog Editor &amp; YouTube SEO Expert</div>
-      <h1><span class="grad">VES Master</span> Skill</h1>
-      <p>
-        One portable AI editing skill (<code>ves-master</code>) for <strong>Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI</strong>.
+  <main class="container">
+    <header class="hero fade-in visible">
+      <div class="eyebrow">Viral Vlog Editor &amp; YouTube SEO Expert</div>
+      <h1>VES Master</h1>
+      <p class="hero-sub">
+        Portable AI video editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
+        Enforces 9:16 30fps CFR specs, smart audio ducking, silent-gap meme SFX, Hindi captions, and YouTube SEO checks.
       </p>
-      <div class="banner-card">
-        <img src="assets/banner.png" alt="VES Master — Viral Vlog Editor and YouTube SEO Expert banner" loading="eager" />
-        <canvas id="wave" aria-label="Animated audio waveform"></canvas>
+      <div class="hero-actions">
+        <a href="#install" class="btn btn-primary">Install Skill</a>
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn btn-secondary">Source &amp; Rules ↗</a>
+      </div>
+      <div class="banner-frame">
+        <img src="assets/banner.png" alt="VES Master — Viral Vlog Editor and YouTube SEO Expert" loading="eager" />
       </div>
     </header>
 
-    <section id="install" class="reveal">
-      <div class="sec-title"><span>⚡ Install Across Any Agent</span></div>
-      <div class="box">
-        <div class="tabs">
-          <button class="tab active" data-a="all">All Agents</button>
-          <button class="tab" data-a="ag">Antigravity</button>
-          <button class="tab" data-a="cc">Claude Code</button>
-          <button class="tab" data-a="oc">OpenCode</button>
-          <button class="tab" data-a="cx">Codex</button>
-          <button class="tab" data-a="gc">Gemini CLI</button>
+    <section id="install" class="fade-in">
+      <div class="section-header">
+        <h2>Install</h2>
+        <span>Works globally or per-project with <code>--local</code></span>
+      </div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" data-agent="all">All Agents</button>
+        <button class="seg-btn" data-agent="ag">Antigravity</button>
+        <button class="seg-btn" data-agent="cc">Claude Code</button>
+        <button class="seg-btn" data-agent="oc">OpenCode</button>
+        <button class="seg-btn" data-agent="cx">Codex</button>
+        <button class="seg-btn" data-agent="gc">Gemini CLI</button>
+      </div>
+      <div class="terminal">
+        <button class="copy-btn" id="copyBtn">Copy</button>
+        <pre id="cmdText">git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git &amp;&amp; cd vlog-edit-skill &amp;&amp; chmod +x install.sh &amp;&amp; ./install.sh</pre>
+      </div>
+      <p class="path-note" id="pathNote">
+        Links <code>ves-master</code> to <code>~/.agents/skills</code>, <code>~/.claude/skills</code>, <code>~/.config/opencode/skills</code>, <code>~/.codex/skills</code> &amp; <code>~/.gemini/skills</code>.
+      </p>
+    </section>
+
+    <section id="pipeline" class="fade-in">
+      <div class="section-header">
+        <h2>Editing Pipeline</h2>
+        <div class="segmented" style="margin-bottom:0">
+          <button class="seg-btn active" id="modeVlog">Vlog / Long-Form</button>
+          <button class="seg-btn" id="modeReel">Standalone Reel (20–22s)</button>
         </div>
-        <div class="code">
-          <button class="copy" id="copyBtn">Copy</button>
-          <pre id="cmd">git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git &amp;&amp; cd vlog-edit-skill &amp;&amp; chmod +x install.sh &amp;&amp; ./install.sh</pre>
+      </div>
+      <div class="pipeline-list" id="pipeList"></div>
+    </section>
+
+    <section id="specs" class="fade-in">
+      <div class="section-header">
+        <h2>Permanent Specifications</h2>
+        <span>Enforced via <code>video-rules.md</code> &amp; <code>LEARNINGS.md</code></span>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-label">01 / Render Spec</div>
+          <h3>1080x1920 · 30fps CFR</h3>
+          <p>libx264, yuv420p, setsar=1, and clean PTS-STARTPTS timestamp hygiene.</p>
         </div>
-        <div class="hint" id="hint">Links <code>ves-master</code> to <code>~/.agents/skills</code>, <code>~/.claude/skills</code>, <code>~/.config/opencode/skills</code>, <code>~/.codex/skills</code> &amp; <code>~/.gemini/skills</code>.</div>
+        <div class="spec-cell">
+          <div class="spec-label">02 / Audio Mix</div>
+          <h3>Smart Ducking</h3>
+          <p>Raw 145%, Voiceover 140%, BGM 4–6%. Raw audio ducks to 20–25% only during VO.</p>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">03 / Sound Effects</div>
+          <h3>Silent-Gap Meme SFX</h3>
+          <p>Placed strictly in silent gaps (khali jagah). Never overlaps speech or voiceover.</p>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">04 / Typography</div>
+          <h3>Zero-Tofu Devanagari</h3>
+          <p>NotoSansDevanagari captions positioned strictly inside platform UI safe zones.</p>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">05 / Framing</div>
+          <h3>Clean Face Hook</h3>
+          <p>2.5–3.5s clean camera intro; trimmed precisely before any face/chin scratching.</p>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">06 / Distribution</div>
+          <h3>Pre-Publish SEO Gate</h3>
+          <p>Auto-runs yt-seo, yt-package, yt-chapters, money-seo, Auto-Suggest &amp; title.py.</p>
+        </div>
       </div>
     </section>
 
-    <section id="pipeline" class="reveal">
-      <div class="sec-title">
-        <span>🔄 Workflow Pipeline</span>
-        <div>
-          <button class="tab active" id="btnVlog">🎥 Vlog / Long-Form</button>
-          <button class="tab" id="btnReel">📱 Reel (20–22s)</button>
-        </div>
-      </div>
-      <div class="grid-3" id="pipeGrid"></div>
-    </section>
-
-    <section id="rules" class="reveal">
-      <div class="sec-title"><span>🛡️ Core Permanent Rules</span></div>
-      <div class="grid-3">
-        <div class="card"><span class="badge">VIDEO</span><h3>9:16 30fps CFR</h3><p>1080x1920 libx264 yuv420p, setsar=1, clean PTS-STARTPTS.</p></div>
-        <div class="card"><span class="badge">SFX</span><h3>Silent-Gap Meme SFX</h3><p>Strictly in silent gaps (khali jagah); never over dialogue or VO.</p></div>
-        <div class="card"><span class="badge">AUDIO</span><h3>Smart Ducking</h3><p>Vlog: Raw 145%, VO 140%, BGM 4–6%, duck raw to 20–25% on VO.</p></div>
-        <div class="card"><span class="badge">TYPE</span><h3>Zero-Tofu Hindi</h3><p>NotoSansDevanagari captions inside UI safe zone (no □ boxes).</p></div>
-        <div class="card"><span class="badge">HOOK</span><h3>Clean Face Intro</h3><p>2.5–3.5s eye-contact intro; trim before any face/chin scratching.</p></div>
-        <div class="card"><span class="badge">SEO</span><h3>Auto Pre-Publish Gate</h3><p>yt-seo, yt-package, yt-chapters, money-seo &amp; title.py check.</p></div>
-      </div>
-    </section>
+    <footer>
+      <span>VES Master — Viral Vlog Editor &amp; YouTube SEO Expert</span>
+      <span>
+        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener">GitHub</a> · MIT License
+      </span>
+    </footer>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <strong>VES Master</strong> — Viral Vlog Editor &amp; YouTube SEO Expert •
-      <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener">GitHub</a> • MIT License
-    </div>
-  </footer>
-
   <script>
-    const c = document.getElementById('wave'), x = c.getContext('2d');
-    let t = 0;
-    const fit = () => { c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio; };
-    addEventListener('resize', fit); fit();
-    (function loop() {
-      const w = c.width, h = c.height, n = 72, g = w / n;
-      x.clearRect(0, 0, w, h);
-      for (let i = 0; i < n; i++) {
-        const a = (Math.sin(i * 0.28 + t) * 0.5 + 0.5) * (Math.cos(i * 0.12 - t * 0.7) * 0.4 + 0.6);
-        const bh = Math.max(4, a * h * 0.7);
-        const gr = x.createLinearGradient(0, (h - bh) / 2, 0, (h + bh) / 2);
-        gr.addColorStop(0, '#06b6d4'); gr.addColorStop(1, '#f59e0b');
-        x.fillStyle = gr;
-        x.fillRect(i * g + g * 0.2, (h - bh) / 2, Math.max(2, g * 0.55), bh);
-      }
-      t += 0.05; requestAnimationFrame(loop);
-    })();
-
-    const map = {
-      all: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git && cd vlog-edit-skill && chmod +x install.sh && ./install.sh", "Links <code>ves-master</code> to <code>~/.agents/skills</code>, <code>~/.claude/skills</code>, <code>~/.config/opencode/skills</code>, <code>~/.codex/skills</code> &amp; <code>~/.gemini/skills</code>."],
-      ag: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.agents/skills/ves-master", "Antigravity path: <code>~/.agents/skills/ves-master/SKILL.md</code>"],
-      cc: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.claude/skills/ves-master", "Claude Code path: <code>~/.claude/skills/ves-master/SKILL.md</code>"],
-      oc: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.config/opencode/skills/ves-master", "OpenCode path: <code>~/.config/opencode/skills/ves-master/SKILL.md</code>"],
-      cx: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.codex/skills/ves-master", "Codex CLI path: <code>~/.codex/skills/ves-master/SKILL.md</code>"],
-      gc: ["git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.gemini/skills/ves-master", "Gemini CLI path: <code>~/.gemini/skills/ves-master/SKILL.md</code>"]
-    };
-    document.querySelectorAll('.tabs .tab').forEach(b => b.onclick = () => {
-      document.querySelectorAll('.tabs .tab').forEach(k => k.classList.remove('active'));
-      b.classList.add('active');
-      cmd.textContent = map[b.dataset.a][0];
-      hint.innerHTML = map[b.dataset.a][1];
-    });
-    copyBtn.onclick = async () => {
-      await navigator.clipboard.writeText(cmd.textContent);
-      copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy', 1400);
-    };
-
-    const pipes = {
-      vlog: [
-        ['01', 'Rule & Scene Gate', 'Read video-rules.md + LEARNINGS.md; inspect ffmpeg frames before scripting.'],
-        ['02', 'Ducking + Meme SFX', 'Raw 145%, VO 140%, BGM 4–6%, SFX strictly in silent gaps (khali jagah).'],
-        ['03', 'Render + SEO Gate', '1080x1920 30fps CFR, Hindi captions + yt-seo/yt-package/title.py check.']
+    const agents = {
+      all: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git && cd vlog-edit-skill && chmod +x install.sh && ./install.sh",
+        "Links <code>ves-master</code> to <code>~/.agents/skills</code>, <code>~/.claude/skills</code>, <code>~/.config/opencode/skills</code>, <code>~/.codex/skills</code> &amp; <code>~/.gemini/skills</code>."
       ],
-      reel: [
-        ['01', 'Clean Face Hook', '2.5–3.5s clean camera intro; cut before any face/chin scratching.'],
-        ['02', '15–16s VO + 20–22s Visual', 'Tight VO & zero-overlap captions; visuals continue to 20–22s. ZERO BGM/SFX.'],
-        ['03', '9:16 Export + SEO Gate', '1080x1920 30fps CFR, NotoSansDevanagari + yt-seo/yt-package check.']
+      ag: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.agents/skills/ves-master",
+        "Antigravity discovery path: <code>~/.agents/skills/ves-master/SKILL.md</code>"
+      ],
+      cc: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.claude/skills/ves-master",
+        "Claude Code discovery path: <code>~/.claude/skills/ves-master/SKILL.md</code>"
+      ],
+      oc: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.config/opencode/skills/ves-master",
+        "OpenCode discovery path: <code>~/.config/opencode/skills/ves-master/SKILL.md</code>"
+      ],
+      cx: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.codex/skills/ves-master",
+        "Codex CLI discovery path: <code>~/.codex/skills/ves-master/SKILL.md</code>"
+      ],
+      gc: [
+        "git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git ~/.gemini/skills/ves-master",
+        "Gemini CLI discovery path: <code>~/.gemini/skills/ves-master/SKILL.md</code>"
       ]
     };
-    const renderPipe = m => pipeGrid.innerHTML = pipes[m].map(([n, t, d]) =>
-      `<div class="card"><span class="badge">STEP ${n}</span><h3>${t}</h3><p>${d}</p></div>`
-    ).join('');
-    renderPipe('vlog');
-    btnVlog.onclick = () => { btnVlog.classList.add('active'); btnReel.classList.remove('active'); renderPipe('vlog'); };
-    btnReel.onclick = () => { btnReel.classList.add('active'); btnVlog.classList.remove('active'); renderPipe('reel'); };
 
-    const ob = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
+    const cmdText = document.getElementById('cmdText');
+    const pathNote = document.getElementById('pathNote');
+    document.querySelectorAll('#install .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#install .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const [cmd, note] = agents[btn.dataset.agent];
+        cmdText.textContent = cmd;
+        pathNote.innerHTML = note;
+      });
+    });
+
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(cmdText.textContent);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+    });
+
+    const pipelines = {
+      vlog: [
+        ['STEP 01', 'Pre-Edit Rule Gate', 'Read video-rules.md, LEARNINGS.md & voice.md before touching any footage.'],
+        ['STEP 02', 'Visual Scene Check', 'Extract sample frames via ffmpeg to verify actual props and environment.'],
+        ['STEP 03', 'Script & Gemini TTS', 'Generate Hinglish narration (Puck voice) with multi-key rotation.'],
+        ['STEP 04', 'Mix & Silent-Gap SFX', 'Raw 145%, VO 140%, BGM 4–6%, duck raw to 20–25%. Meme SFX in silent gaps only.'],
+        ['STEP 05', 'Render & SEO Gate', '1080x1920 30fps CFR, NotoSansDevanagari captions, then run pre-publish SEO gate.']
+      ],
+      reel: [
+        ['STEP 01', 'Pre-Edit Rule Gate', 'Enforce standalone 20–22s reel constraints from video-rules.md.'],
+        ['STEP 02', 'Clean Face Hook', 'Keep 2.5–3.5s clean eye-contact intro; trim before any face/chin scratching.'],
+        ['STEP 03', '15–16s Active VO', 'Tight voiceover + zero-overlap captions while visuals continue cleanly to 20–22s.'],
+        ['STEP 04', 'Clean Audio Track', 'Strictly ONLY Voiceover + Captions — zero background music, zero SFX.'],
+        ['STEP 05', 'Export & SEO Gate', '1080x1920 30fps CFR export, then run yt-seo, yt-package & Auto-Suggest.']
+      ]
+    };
+
+    const pipeList = document.getElementById('pipeList');
+    const renderPipeline = (mode) => {
+      pipeList.innerHTML = pipelines[mode].map(([step, name, desc]) => `
+        <div class="pipe-row">
+          <div class="pipe-step">${step}</div>
+          <div class="pipe-name">${name}</div>
+          <div class="pipe-desc">${desc}</div>
+        </div>
+      `).join('');
+    };
+    renderPipeline('vlog');
+
+    const modeVlog = document.getElementById('modeVlog');
+    const modeReel = document.getElementById('modeReel');
+    modeVlog.addEventListener('click', () => {
+      modeVlog.classList.add('active'); modeReel.classList.remove('active');
+      renderPipeline('vlog');
+    });
+    modeReel.addEventListener('click', () => {
+      modeReel.classList.add('active'); modeVlog.classList.remove('active');
+      renderPipeline('reel');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
