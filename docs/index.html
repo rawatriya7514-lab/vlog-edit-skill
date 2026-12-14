@@ -38,19 +38,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #111114;
-      --surface-2: #18181b;
-      --border: #27272a;
-      --border-hover: #3f3f46;
+      --bg: #08080b;
+      --surface: #111116;
+      --surface-2: #17171e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
       --text: #fafafa;
       --muted: #a1a1aa;
       --dim: #71717a;
-      --accent: #f59e0b;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,6 +63,21 @@
       color: var(--text);
       line-height: 1.55;
       font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial spotlight */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.11) 0%, rgba(251, 113, 133, 0.05) 42%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .container {
@@ -74,15 +91,15 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(8, 8, 11, 0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
+      height: 58px;
     }
     .brand {
       display: flex;
@@ -90,9 +107,10 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
     }
     .brand-avatar {
       width: 28px;
@@ -100,25 +118,76 @@
       border-radius: 7px;
       object-fit: cover;
       border: 1px solid var(--border-hover);
+      transition: transform 0.3s var(--ease);
     }
+    .brand:hover .brand-avatar { transform: rotate(-4deg) scale(1.06); }
     .brand-mark {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 500;
       padding: 2px 7px;
       border-radius: 5px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--accent);
+      color: var(--amber);
     }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      color: var(--text) !important;
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      transition: border-color 0.2s ease, transform 0.2s var(--ease) !important;
+    }
+    .nav-cta:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+    /* Hero */
+    header.hero {
+      padding: 56px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: riseIn 0.7s var(--ease) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.22s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.38s; }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .creator-pill {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 6px 14px 6px 6px;
+      padding: 5px 14px 5px 5px;
       border-radius: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .creator-pill:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-1px);
     }
     .creator-pill img {
       width: 38px;
@@ -133,60 +202,54 @@
       line-height: 1.25;
     }
     .creator-name {
+      font-family: 'Syne', sans-serif;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--text);
     }
     .creator-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--accent);
+      background: linear-gradient(90deg, #fde68a, #f59e0b, #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      color: var(--text) !important;
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface);
-    }
-    .nav-cta:hover { border-color: var(--border-hover); }
 
-    /* Hero */
-    header.hero {
-      padding: 56px 0 40px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
+    /* Mixed Stylish Typography */
     h1 {
-      font-size: clamp(2rem, 4.2vw, 2.85rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-      margin-bottom: 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
     }
+    .grad-display {
+      background: linear-gradient(115deg, #ffffff 0%, #fde68a 35%, #f59e0b 68%, #fb7185 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      font-size: 1.08em;
+      color: #fde68a;
+      -webkit-text-fill-color: #fde68a;
+    }
+
     .hero-sub {
       color: var(--muted);
       font-size: 1.02rem;
-      max-width: 620px;
+      max-width: 610px;
       margin-bottom: 26px;
     }
     .hero-actions {
@@ -199,32 +262,38 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
-      border-radius: 8px;
+      padding: 10px 20px;
+      border-radius: 9px;
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      border: 1px solid var(--text);
+      background: linear-gradient(135deg, #fef3c7 0%, #f59e0b 100%);
+      color: #09090b;
+      border: none;
+      box-shadow: 0 8px 24px -8px rgba(245, 158, 11, 0.45);
     }
-    .btn-primary:hover { background: #e4e4e7; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.6); }
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-2); }
+    .btn-secondary:hover { border-color: var(--border-hover); transform: translateY(-2px); }
 
     .banner-frame {
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
+      transition: transform 0.45s var(--ease), border-color 0.35s ease;
+    }
+    .banner-frame:hover {
+      transform: scale(1.008);
+      border-color: rgba(245, 158, 11, 0.3);
     }
     .banner-frame img {
       width: 100%;
@@ -234,7 +303,7 @@
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 46px 0;
       border-bottom: 1px solid var(--border);
     }
     .section-header {
@@ -246,12 +315,22 @@
       margin-bottom: 20px;
     }
     .section-header h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .section-header h2 em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15em;
+      background: linear-gradient(90deg, #fde68a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .section-header span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--dim);
     }
 
@@ -267,7 +346,7 @@
       margin-bottom: 14px;
     }
     .seg-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 6px;
       border: none;
       background: transparent;
@@ -276,7 +355,7 @@
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.15s, background 0.15s;
+      transition: color 0.2s, background 0.2s, transform 0.15s;
     }
     .seg-btn:hover { color: var(--text); }
     .seg-btn.active {
@@ -287,15 +366,18 @@
 
     .terminal {
       position: relative;
-      background: #0c0c0e;
+      background: #0c0c10;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 72px 14px 16px;
+      padding: 15px 76px 15px 16px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       color: #e4e4e7;
       overflow-x: auto;
+      transition: border-color 0.25s ease;
     }
+    .terminal:hover { border-color: var(--border-hover); }
+    .terminal pre { transition: opacity 0.18s ease; }
     .copy-btn {
       position: absolute;
       top: 10px;
@@ -308,9 +390,9 @@
       font-family: inherit;
       font-size: 0.75rem;
       cursor: pointer;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 0.15s, border-color 0.15s, transform 0.15s;
     }
-    .copy-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-hover); transform: scale(1.03); }
     .path-note {
       margin-top: 10px;
       font-size: 0.82rem;
@@ -318,34 +400,51 @@
     }
     .path-note code {
       font-family: 'JetBrains Mono', monospace;
-      color: var(--muted);
+      color: #fcd34d;
     }
 
-    /* Pipeline List (clean table-like rows) */
+    /* Pipeline List with Smooth Transition */
     .pipeline-list {
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       background: var(--surface);
+      transition: opacity 0.2s ease, transform 0.2s var(--ease);
+    }
+    .pipeline-list.switching {
+      opacity: 0.25;
+      transform: translateY(4px);
     }
     .pipe-row {
+      position: relative;
       display: grid;
-      grid-template-columns: 76px 200px 1fr;
+      grid-template-columns: 76px 205px 1fr;
       gap: 16px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
       align-items: baseline;
-      transition: background 0.15s ease;
+      transition: background 0.2s ease, padding-left 0.22s var(--ease);
+    }
+    .pipe-row::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--amber), var(--rose));
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
     .pipe-row:last-child { border-bottom: none; }
-    .pipe-row:hover { background: var(--surface-2); }
+    .pipe-row:hover { background: var(--surface-2); padding-left: 22px; }
+    .pipe-row:hover::before { opacity: 1; }
     .pipe-step {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      color: var(--accent);
+      color: var(--amber);
     }
     .pipe-name {
-      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
       font-size: 0.9rem;
       color: var(--text);
     }
@@ -367,18 +466,23 @@
     .spec-cell {
       background: var(--surface);
       padding: 18px 20px;
+      transition: background 0.22s ease;
     }
+    .spec-cell:hover { background: var(--surface-2); }
     .spec-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--dim);
+      background: linear-gradient(90deg, #f59e0b, #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
     }
     .spec-cell h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
       margin-bottom: 4px;
     }
     .spec-cell p {
@@ -386,11 +490,11 @@
       color: var(--muted);
     }
 
-    /* Subtle entrance animation */
+    /* Scroll Reveal */
     .fade-in {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
     .fade-in.visible {
       opacity: 1;
@@ -407,7 +511,7 @@
       color: var(--dim);
       font-size: 0.82rem;
     }
-    footer a { color: var(--muted); text-decoration: none; }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
     footer a:hover { color: var(--text); }
 
     @media (max-width: 700px) {
@@ -435,31 +539,38 @@
   </nav>
 
   <main class="container">
-    <header class="hero fade-in visible">
-      <div class="creator-pill">
+    <header class="hero">
+      <div class="creator-pill hero-stagger d1">
         <img src="assets/avatar.png" alt="ARTRAW Avatar" width="38" height="38" />
         <div class="creator-meta">
           <span class="creator-name">ARTRAW</span>
           <span class="creator-tag">Viral Vlog Editor &amp; YouTube SEO Expert</span>
         </div>
       </div>
-      <h1>VES Master</h1>
-      <p class="hero-sub">
+
+      <h1 class="hero-stagger d2">
+        <span class="grad-display">VES Master</span>
+        <span class="serif-italic">Editing System.</span>
+      </h1>
+
+      <p class="hero-sub hero-stagger d3">
         Portable AI video editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
         Enforces 9:16 30fps CFR specs, smart audio ducking, silent-gap meme SFX, Hindi captions, and YouTube SEO checks.
       </p>
-      <div class="hero-actions">
+
+      <div class="hero-actions hero-stagger d4">
         <a href="#install" class="btn btn-primary">Install Skill</a>
         <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn btn-secondary">Source &amp; Rules ↗</a>
       </div>
-      <div class="banner-frame">
+
+      <div class="banner-frame hero-stagger d5">
         <img src="assets/banner.png" alt="VES Master — Viral Vlog Editor and YouTube SEO Expert" loading="eager" />
       </div>
     </header>
 
     <section id="install" class="fade-in">
       <div class="section-header">
-        <h2>Install</h2>
+        <h2>Install <em>Anywhere</em></h2>
         <span>Works globally or per-project with <code>--local</code></span>
       </div>
       <div class="segmented" role="tablist">
@@ -481,7 +592,7 @@
 
     <section id="pipeline" class="fade-in">
       <div class="section-header">
-        <h2>Editing Pipeline</h2>
+        <h2>Editing <em>Pipeline</em></h2>
         <div class="segmented" style="margin-bottom:0">
           <button class="seg-btn active" id="modeVlog">Vlog / Long-Form</button>
           <button class="seg-btn" id="modeReel">Standalone Reel (20–22s)</button>
@@ -492,7 +603,7 @@
 
     <section id="specs" class="fade-in">
       <div class="section-header">
-        <h2>Permanent Specifications</h2>
+        <h2>Permanent <em>Specifications</em></h2>
         <span>Enforced via <code>video-rules.md</code> &amp; <code>LEARNINGS.md</code></span>
       </div>
       <div class="spec-grid">
@@ -574,9 +685,13 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('#install .seg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const [cmd, note] = agents[btn.dataset.agent];
-        cmdText.textContent = cmd;
-        pathNote.innerHTML = note;
+        cmdText.style.opacity = '0';
+        setTimeout(() => {
+          const [cmd, note] = agents[btn.dataset.agent];
+          cmdText.textContent = cmd;
+          pathNote.innerHTML = note;
+          cmdText.style.opacity = '1';
+        }, 120);
       });
     });
 
@@ -605,26 +720,33 @@
     };
 
     const pipeList = document.getElementById('pipeList');
-    const renderPipeline = (mode) => {
-      pipeList.innerHTML = pipelines[mode].map(([step, name, desc]) => `
-        <div class="pipe-row">
-          <div class="pipe-step">${step}</div>
-          <div class="pipe-name">${name}</div>
-          <div class="pipe-desc">${desc}</div>
-        </div>
-      `).join('');
+    const renderPipeline = (mode, animate = false) => {
+      const fill = () => {
+        pipeList.innerHTML = pipelines[mode].map(([step, name, desc]) => `
+          <div class="pipe-row">
+            <div class="pipe-step">${step}</div>
+            <div class="pipe-name">${name}</div>
+            <div class="pipe-desc">${desc}</div>
+          </div>
+        `).join('');
+      };
+      if (!animate) { fill(); return; }
+      pipeList.classList.add('switching');
+      setTimeout(() => { fill(); pipeList.classList.remove('switching'); }, 170);
     };
     renderPipeline('vlog');
 
     const modeVlog = document.getElementById('modeVlog');
     const modeReel = document.getElementById('modeReel');
     modeVlog.addEventListener('click', () => {
+      if (modeVlog.classList.contains('active')) return;
       modeVlog.classList.add('active'); modeReel.classList.remove('active');
-      renderPipeline('vlog');
+      renderPipeline('vlog', true);
     });
     modeReel.addEventListener('click', () => {
+      if (modeReel.classList.contains('active')) return;
       modeReel.classList.add('active'); modeVlog.classList.remove('active');
-      renderPipeline('reel');
+      renderPipeline('reel', true);
     });
 
     const observer = new IntersectionObserver(entries => {
