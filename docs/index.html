@@ -155,10 +155,60 @@
     }
     .nav-cta:hover { border-color: var(--border-hover); transform: translateY(-1px); }
 
-    /* Hero */
+    /* Hero Split */
     header.hero {
-      padding: 56px 0 42px;
+      padding: 52px 0 42px;
       border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+    .creator-showcase {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-hover);
+      background: var(--surface);
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+    .creator-showcase:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 28px 70px rgba(245, 158, 11, 0.14);
+    }
+    .creator-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .creator-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(8, 8, 11, 0.92) 0%, rgba(8, 8, 11, 0.55) 60%, transparent 100%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+    }
+    .caption-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      flex-shrink: 0;
     }
     .hero-stagger {
       opacity: 0;
@@ -516,6 +566,10 @@
     footer a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
     footer a:hover { color: var(--text); }
 
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .creator-showcase { max-width: 300px; margin: 0 auto; }
+    }
     @media (max-width: 700px) {
       .pipe-row { grid-template-columns: 1fr; gap: 4px; }
       .spec-grid { grid-template-columns: 1fr; }
@@ -542,27 +596,39 @@
 
   <main class="container">
     <header class="hero">
-      <div class="creator-pill hero-stagger d1">
-        <img src="assets/creator.webp" alt="ARTRAW" width="38" height="38" />
-        <div class="creator-meta">
-          <span class="creator-name">ARTRAW</span>
-          <span class="creator-tag">Viral Vlog Editor &amp; YouTube SEO Expert</span>
+      <div class="hero-grid">
+        <div>
+          <div class="creator-pill hero-stagger d1">
+            <img src="assets/creator.webp" alt="ARTRAW" width="38" height="38" />
+            <div class="creator-meta">
+              <span class="creator-name">ARTRAW</span>
+              <span class="creator-tag">Viral Vlog Editor &amp; YouTube SEO Expert</span>
+            </div>
+          </div>
+
+          <h1 class="hero-stagger d2">
+            <span class="grad-display">VES Master</span>
+            <span class="serif-italic">Editing System.</span>
+          </h1>
+
+          <p class="hero-sub hero-stagger d3">
+            Portable AI video editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
+            Enforces 9:16 30fps CFR specs, smart audio ducking, silent-gap meme SFX, Hindi captions, and YouTube SEO checks.
+          </p>
+
+          <div class="hero-actions hero-stagger d4" style="margin-bottom:0;">
+            <a href="#install" class="btn btn-primary">Install Skill</a>
+            <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn btn-secondary">Source &amp; Rules ↗</a>
+          </div>
         </div>
-      </div>
 
-      <h1 class="hero-stagger d2">
-        <span class="grad-display">VES Master</span>
-        <span class="serif-italic">Editing System.</span>
-      </h1>
-
-      <p class="hero-sub hero-stagger d3">
-        Portable AI video editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
-        Enforces 9:16 30fps CFR specs, smart audio ducking, silent-gap meme SFX, Hindi captions, and YouTube SEO checks.
-      </p>
-
-      <div class="hero-actions hero-stagger d4">
-        <a href="#install" class="btn btn-primary">Install Skill</a>
-        <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="btn btn-secondary">Source &amp; Rules ↗</a>
+        <div class="creator-showcase hero-stagger d4">
+          <img src="assets/creator.webp" alt="ARTRAW — Viral Vlog Editor &amp; YouTube SEO Expert" loading="eager" />
+          <div class="creator-caption">
+            <span class="caption-dot"></span>
+            <span>ARTRAW · VES MASTER · CREATOR</span>
+          </div>
+        </div>
       </div>
 
       <div class="banner-frame hero-stagger d5">
