@@ -94,13 +94,52 @@
       font-size: 0.95rem;
       letter-spacing: -0.01em;
     }
+    .brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border-hover);
+    }
     .brand-mark {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       padding: 2px 7px;
       border-radius: 5px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .creator-pill img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-hover);
+    }
+    .creator-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .creator-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .creator-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       color: var(--accent);
     }
     .nav-links {
@@ -382,6 +421,7 @@
   <nav>
     <div class="container nav-inner">
       <a href="#" class="brand">
+        <img src="assets/avatar.png" alt="ARTRAW" class="brand-avatar" width="28" height="28" />
         <span>VES Master</span>
         <span class="brand-mark">ves-master</span>
       </a>
@@ -396,7 +436,13 @@
 
   <main class="container">
     <header class="hero fade-in visible">
-      <div class="eyebrow">Viral Vlog Editor &amp; YouTube SEO Expert</div>
+      <div class="creator-pill">
+        <img src="assets/avatar.png" alt="ARTRAW Avatar" width="38" height="38" />
+        <div class="creator-meta">
+          <span class="creator-name">ARTRAW</span>
+          <span class="creator-tag">Viral Vlog Editor &amp; YouTube SEO Expert</span>
+        </div>
+      </div>
       <h1>VES Master</h1>
       <p class="hero-sub">
         Portable AI video editing skill for Antigravity, Claude Code, OpenCode, Codex, and Gemini CLI.
@@ -484,7 +530,10 @@
     </section>
 
     <footer>
-      <span>VES Master — Viral Vlog Editor &amp; YouTube SEO Expert</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;">
+        <img src="assets/avatar.png" alt="ARTRAW" width="22" height="22" style="border-radius:6px;border:1px solid var(--border-hover);object-fit:cover;" />
+        <span>ARTRAW · VES Master — Viral Vlog Editor &amp; YouTube SEO Expert</span>
+      </span>
       <span>
         <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener">GitHub</a> · MIT License
       </span>
