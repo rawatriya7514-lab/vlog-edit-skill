@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VES Master — Viral Vlog Editor &amp; YouTube SEO Expert</title>
-  <meta name="description" content="VES Master (ves-master): Viral Vlog Editor &amp; YouTube SEO Expert skill for Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI. FFmpeg 9:16 30fps CFR, smart ducking, silent-gap meme SFX, Hindi captions &amp; SEO gate." />
-  <meta name="keywords" content="VES Master, ves-master, Viral Vlog Editor, YouTube SEO Expert, AI video editing skill, Antigravity, Claude Code, OpenCode, Codex, Gemini CLI, FFmpeg reels" />
+  <title>VES Master — Viral Vlog Editor, YouTube Upload &amp; SEO Automation Skill</title>
+  <meta name="description" content="VES Master (ves-master): Universal AI vlog editor, FFmpeg 9:16 30fps CFR pipeline, silent-gap meme SFX, Hindi captions, and YouTube upload + SEO automation for Antigravity, Claude Code, OpenCode, Codex &amp; Gemini CLI." />
+  <meta name="keywords" content="VES Master, ves-master, Viral Vlog Editor, YouTube SEO Expert, YouTube upload automation Python, AI video editing skill, Antigravity skill, Claude Code skill, OpenCode skill, Codex CLI skill, Gemini CLI skill, FFmpeg reels automation" />
   <meta name="author" content="rawatriya7514-lab" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rawatriya7514-lab.github.io/vlog-edit-skill/" />
@@ -24,15 +24,51 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "VES Master (ves-master)",
-    "alternateName": "Viral Vlog Editor & YouTube SEO Expert",
-    "description": "Universal AI vlog & reels editing skill with permanent FFmpeg standards, smart audio ducking, silent-gap meme SFX, Hindi Devanagari captions, and automatic YouTube SEO gate.",
-    "url": "https://rawatriya7514-lab.github.io/vlog-edit-skill/",
-    "codeRepository": "https://github.com/rawatriya7514-lab/vlog-edit-skill",
-    "programmingLanguage": ["Shell", "Markdown", "JSON"],
-    "license": "https://opensource.org/licenses/MIT",
-    "author": { "@type": "Person", "name": "rawatriya7514-lab" }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "VES Master (ves-master)",
+        "alternateName": "Viral Vlog Editor & YouTube SEO Expert",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, macOS, Windows, Android (Termux)",
+        "description": "Universal AI vlog & reels editing skill with permanent FFmpeg standards, smart audio ducking, silent-gap meme SFX, Hindi Devanagari captions, and YouTube Data API v3 upload + SEO automation.",
+        "url": "https://rawatriya7514-lab.github.io/vlog-edit-skill/",
+        "downloadUrl": "https://github.com/rawatriya7514-lab/vlog-edit-skill",
+        "softwareVersion": "1.2.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "ARTRAW", "url": "https://github.com/rawatriya7514-lab" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which AI coding agents support VES Master?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VES Master works across Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, and Gemini CLI using the single install.sh script."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does VES Master include YouTube upload and SEO automation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The bundled scripts/ folder includes auth.py, yt_client.py, upload_video.py (resumable 10MB chunk uploader + thumbnail setter), update_video.py, and title_lint.py."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are meme sound effects and Hindi captions handled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meme SFX are strictly placed in silent gaps (never over speech or voiceover), and Hindi captions use NotoSansDevanagari inside platform UI safe zones with zero tofu boxes."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -588,6 +624,7 @@
       <div class="nav-links">
         <a href="#install">Install</a>
         <a href="#pipeline">Pipeline</a>
+        <a href="#youtube">YouTube</a>
         <a href="#specs">Rules</a>
         <a href="https://github.com/rawatriya7514-lab/vlog-edit-skill" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
       </div>
@@ -667,6 +704,40 @@
         </div>
       </div>
       <div class="pipeline-list" id="pipeList"></div>
+    </section>
+
+    <section id="youtube" class="fade-in">
+      <div class="section-header">
+        <h2>YouTube Upload &amp; <em>SEO Automation</em></h2>
+        <span>Bundled in <code>scripts/</code> (YouTube Data API v3)</span>
+      </div>
+      <div class="pipeline-list" style="margin-bottom:14px;">
+        <div class="pipe-row">
+          <div class="pipe-step">AUTH</div>
+          <div class="pipe-name">auth.py &amp; yt_client.py</div>
+          <div class="pipe-desc">OAuth2 setup with Termux browser support and auto-refreshing YouTube v3 client.</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-step">LINT</div>
+          <div class="pipe-name">title_lint.py</div>
+          <div class="pipe-desc">Checks 60-char desktop &amp; 40-char mobile cuts, vague words, numbers, and title/thumb duplication.</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-step">UPLOAD</div>
+          <div class="pipe-name">upload_video.py</div>
+          <div class="pipe-desc">Resumable 10MB chunk upload with title, description, tags, privacy status, and custom thumbnail.</div>
+        </div>
+        <div class="pipe-row">
+          <div class="pipe-step">UPDATE</div>
+          <div class="pipe-name">update_video.py</div>
+          <div class="pipe-desc">Updates live video title, description, tags, and category without re-uploading.</div>
+        </div>
+      </div>
+      <div class="terminal">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1400)">Copy</button>
+        <pre>python3 scripts/title_lint.py --title "Gaon Ka Desi Vlog 2026" --thumb "GAON VLOG"
+python3 scripts/upload_video.py --file final.mp4 --title "Gaon Ka Desi Vlog 2026" --tags "hindi vlog,gaon vlog" --privacy public --thumb thumb.jpg</pre>
+      </div>
     </section>
 
     <section id="specs" class="fade-in">

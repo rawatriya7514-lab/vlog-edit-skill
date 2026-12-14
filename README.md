@@ -99,6 +99,13 @@ vlog-edit-skill/
 ├── SKILL.md                          # Universal Agent Skill definition & workflow
 ├── README.md                         # Documentation, architecture & Mermaid graphs
 ├── install.sh                        # Cross-agent installer (global & --local)
+├── scripts/
+│   ├── auth.py                       # YouTube Data API v3 OAuth2 setup
+│   ├── yt_client.py                  # Auto-refreshing YouTube API client
+│   ├── upload_video.py               # 10MB chunk resumable uploader + thumbnail setter
+│   ├── update_video.py               # Update title, description & tags on live videos
+│   ├── title_lint.py                 # Title + thumbnail pairing SEO linter
+│   └── requirements.txt              # Python API dependencies
 ├── references/
 │   ├── video-rules.md                # Permanent FFmpeg, audio, caption, reel & SEO rules
 │   ├── LEARNINGS.md                  # Continuous learning log (incidents & root causes)
@@ -109,6 +116,32 @@ vlog-edit-skill/
     └── viral-village-25s/
         ├── STYLE.md                  # Measured fast-paced 25s village vlog style guide
         └── style.json                # Machine-readable style parameters
+```
+
+---
+
+## 🚀 YouTube Upload & SEO Automation
+
+`ves-master` includes production-ready YouTube Data API v3 upload & SEO scripts in [`scripts/`](scripts/):
+
+```bash
+# 1. Install dependencies
+pip install -r scripts/requirements.txt
+
+# 2. Authenticate once (reads client_secret.json -> saves token.json)
+python3 scripts/auth.py
+
+# 3. Lint title & thumbnail pairing before publishing
+python3 scripts/title_lint.py --title "Gaon Ka Desi Vlog 2026" --thumb "GAON VLOG"
+
+# 4. Upload video with resumable 10MB chunks + custom thumbnail
+python3 scripts/upload_video.py \
+  --file final_reel.mp4 \
+  --title "Gaon Ka Desi Vlog 2026" \
+  --desc "Full story + chapters..." \
+  --tags "hindi vlog,gaon vlog,village life" \
+  --privacy public \
+  --thumb thumb.jpg
 ```
 
 ---

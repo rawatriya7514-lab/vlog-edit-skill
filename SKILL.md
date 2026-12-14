@@ -70,13 +70,38 @@ flowchart TD
 
 ---
 
-## 4. Custom Styles
+## 4. YouTube Upload & Pre-Publish SEO Automation (`scripts/`)
+
+Before uploading or scheduling any video, always run the **Pre-Publish SEO Gate** and use the bundled scripts in `scripts/`:
+
+1. **Install dependencies (one-time):** `pip install -r scripts/requirements.txt`
+2. **Authenticate YouTube Data API v3:** `python3 scripts/auth.py` (uses `~/youtube_manager/client_secret.json` → saves `token.json`)
+3. **Lint Title & Thumbnail Pairing:**
+   ```bash
+   python3 scripts/title_lint.py --title "Your Video Title" --thumb "THUMB TEXT"
+   ```
+4. **Resumable Upload + Custom Thumbnail:**
+   ```bash
+   python3 scripts/upload_video.py \
+     --file output.mp4 \
+     --title "Your SEO Title" \
+     --desc "SEO description with chapters & tags" \
+     --tags "vlog,hindi vlog,village vlog" \
+     --privacy public \
+     --thumb thumbnail.jpg
+   ```
+5. **Update Metadata on Existing Video:**
+   ```bash
+   python3 scripts/update_video.py --id VIDEO_ID --title "New Title" --desc "..." --tags "..."
+   ```
+
+## 5. Custom Styles
 
 - **[styles/viral-village-25s/STYLE.md](styles/viral-village-25s/STYLE.md)** & **[styles/viral-village-25s/style.json](styles/viral-village-25s/style.json)** — Measured fast-paced 25s village vlog/short style.
 
 ---
 
-## 5. Continuous Learning Rule
+## 6. Continuous Learning Rule
 
 Whenever the user corrects an edit or introduces a new constraint:
 1. Never silently override an older rule if there is a conflict — confirm with the user first.

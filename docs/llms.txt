@@ -1,0 +1,27 @@
+# VES Master (ves-master) — Viral Vlog Editor & YouTube SEO Expert
+
+> Universal AI Agent Skill for vlog editing, YouTube Shorts, Instagram Reels, and YouTube upload + SEO automation. Compatible with Antigravity, Claude Code, OpenCode, OpenAI Codex CLI, and Gemini CLI.
+
+## Canonical URLs
+- Website: https://rawatriya7514-lab.github.io/vlog-edit-skill/
+- Repository: https://github.com/rawatriya7514-lab/vlog-edit-skill
+- Skill Entrypoint: https://github.com/rawatriya7514-lab/vlog-edit-skill/blob/main/SKILL.md
+
+## Core Capabilities
+- **FFmpeg 9:16 Standards:** 1080x1920 vertical Full HD, 30fps CFR, libx264, yuv420p, setsar=1, PTS-STARTPTS timestamp hygiene.
+- **Smart Audio Ducking:** Vlog raw audio at 145%, AI Voiceover at 140%, BGM at 4-6%, dynamically ducking raw audio to 20-25% only during VO.
+- **Silent-Gap-Only Meme SFX:** Meme sound effects placed strictly in silent gaps (khali jagah), never overlapping dialogue or voiceover.
+- **Standalone Reels Rule:** 20-22s total duration, 15-16s active VO + zero-overlap captions, visuals continuing to 20-22s, zero BGM and zero SFX.
+- **Hindi Devanagari Captions:** NotoSansDevanagari font rendering with zero tofu boxes inside platform UI safe zones.
+- **YouTube Upload & SEO Automation (`scripts/`):**
+  - `auth.py` — YouTube Data API v3 OAuth2 flow
+  - `yt_client.py` — Auto-refreshing API client
+  - `upload_video.py` — Resumable 10MB chunk uploader + custom thumbnail setter
+  - `update_video.py` — Live metadata updater
+  - `title_lint.py` — Pre-publish title & thumbnail pairing linter
+
+## Installation
+```bash
+git clone https://github.com/rawatriya7514-lab/vlog-edit-skill.git
+cd vlog-edit-skill && chmod +x install.sh && ./install.sh
+```
